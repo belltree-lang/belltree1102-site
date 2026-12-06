@@ -110,17 +110,18 @@
 
   /* info bar */
   .info-bar {
-    background: var(--bt-accent);
-    color: #fff;
+    background: #f6f1ea;
+    color: var(--bt-ink-3);
+    border-bottom: 1px solid var(--bt-line);
   }
   .info-bar .wrap {
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-    gap: 6px 18px; padding-top: 9px; padding-bottom: 9px;
-    font-size: 12.5px; font-weight: 500; letter-spacing: 0.03em;
+    gap: 6px 18px; padding-top: 8px; padding-bottom: 8px;
+    font-size: 12.5px; font-weight: 400; letter-spacing: 0;
   }
   .info-bar .wrap > span { white-space: nowrap; }
   .info-bar .dot { opacity: 0.5; }
-  .info-bar strong { font-weight: 600; }
+  .info-bar strong { font-weight: 500; color: var(--bt-ink-2); }
 
   /* ===================== HERO ===================== */
   .hero {
@@ -184,7 +185,7 @@
   .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
   .btn--primary {
     background: var(--bt-accent); color: #fff;
-    box-shadow: 0 2px 0 rgba(0,0,0,.04), 0 8px 18px rgba(194,122,101,.30);
+    box-shadow: 0 1px 2px rgba(28,29,26,.08);
   }
   .btn--primary:hover { background: var(--bt-accent-hover); color: #fff; }
   .btn--primary:active { transform: translateY(1px); box-shadow: none; }
@@ -233,7 +234,7 @@
   .u-mark { position: relative; white-space: nowrap; }
   .u-mark::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 8px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='10' viewBox='0 0 200 10'%3E%3Cpath d='M2 6 C 60 1 140 1 198 5' stroke='%23E0A24A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='10' viewBox='0 0 200 10'%3E%3Cpath d='M2 6 C 60 1 140 1 198 5' stroke='%23C27A65' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
   }
 
   /* ===================== SUPPORT MODEL ===================== */
@@ -286,7 +287,7 @@
     text-align: left; color: inherit;
     transition: transform var(--bt-dur) var(--bt-ease), box-shadow var(--bt-dur) var(--bt-ease);
   }
-  .svc-compact:hover { transform: translateY(-3px); box-shadow: var(--bt-shadow-2); }
+  .svc-compact:hover { box-shadow: var(--bt-shadow-2); }
   .svc-compact.c-fit       { --svc-color: var(--bt-svc-fit); }
   .svc-compact.c-leaf      { --svc-color: var(--bt-svc-community); }
   .svc-compact.c-shinkyu   { --svc-color: var(--bt-svc-shinkyu); }
@@ -319,7 +320,7 @@
     padding: 28px 24px; text-align: center; position: relative;
     transition: transform var(--bt-dur) var(--bt-ease), box-shadow var(--bt-dur) var(--bt-ease);
   }
-  .concern-card:hover { transform: translateY(-3px); box-shadow: var(--bt-shadow-2); }
+  .concern-card:hover { box-shadow: var(--bt-shadow-2); }
   .concern-illust {
     width: 124px; height: 124px; margin: 0 auto 18px; border-radius: 50%;
     background: radial-gradient(circle at 50% 42%, #FCEFE2 0%, #F7F4ED 78%);
@@ -401,7 +402,7 @@
     display: flex; flex-direction: column;
     transition: transform var(--bt-dur) var(--bt-ease), box-shadow var(--bt-dur) var(--bt-ease);
   }
-  .case-card:hover { transform: translateY(-4px); box-shadow: var(--bt-shadow-2); }
+  .case-card:hover { box-shadow: var(--bt-shadow-2); }
   .case-photo {
     height: 200px; overflow: hidden;
     background: linear-gradient(170deg, #E4ECD9 0%, #C9DBB6 55%, #B7CE9E 100%);
@@ -416,13 +417,13 @@
   .case-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
   .case-steps li { display: flex; gap: 14px; align-items: flex-start; }
   .case-steps .step-num {
-    flex-shrink: 0; width: 30px; height: 30px;
-    border-radius: 50%; background: var(--bt-accent-soft); color: var(--bt-accent);
-    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; min-width: 2em; height: 30px;
+    color: var(--bt-ink-4); font-variant-numeric: tabular-nums;
+    display: flex; align-items: center;
     font-family: var(--bt-font-serif); font-weight: 700; font-size: 13px;
   }
   .case-steps .step-tag {
-    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0;
     color: var(--bt-svc-kaigo); background: var(--bt-svc-kaigo-soft);
     padding: 2px 9px; border-radius: var(--bt-r-pill); margin-right: 8px;
     text-transform: uppercase;
@@ -499,7 +500,9 @@
   .f-brand p { font-size: 15px; line-height: 1.9; color: rgba(255,255,255,0.55); margin: 0 0 18px; max-width: 280px; }
   .f-leaf-bar { display: flex; gap: 7px; }
   .f-leaf-bar span { width: 22px; height: 5px; border-radius: 3px; }
-  .footer-col h5 { font-size: 13.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bt-group); margin: 0 0 18px; font-weight: 600; }
+  #news .news-card:hover { transform: none; }
+  #news .news-card:hover .news-thumb img { transform: none; }
+  .footer-col h5 { font-size: 13.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.55); margin: 0 0 18px; font-weight: 500; }
   .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; }
   .footer-col a { font-size: 16px; color: rgba(255,255,255,0.68); transition: color var(--bt-dur) var(--bt-ease); }
   .footer-col a:hover { color: #fff; }
@@ -508,7 +511,7 @@
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     font-size: 13.5px; color: rgba(255,255,255,0.45);
   }
-  .footer-bottom .grp { color: var(--bt-group); font-weight: 600; letter-spacing: 0.04em; }
+  .footer-bottom .grp { color: rgba(255,255,255,0.6); font-weight: 500; letter-spacing: 0.04em; }
 
   /* ===================== NUMBERED BLOCK HEADER ===================== */
   .block-head { text-align: center; max-width: 760px; margin: 0 auto 52px; }
@@ -925,29 +928,18 @@
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
   <img class="hero-deco d-blob-peach" src="decor/blob-peach.png" alt="" />
-  <img class="hero-deco d-blob-yellow" src="decor/blob-yellow.png" alt="" />
-  <img class="hero-deco d-clouds-1" src="decor/clouds.png" alt="" />
-  <img class="hero-deco d-clouds-2" src="decor/clouds.png" alt="" />
-  <img class="hero-deco d-clouds-3" src="decor/clouds.png" alt="" />
   <img class="hero-deco d-sun" src="decor/sun.png" alt="" />
-  <img class="hero-deco d-birds" src="decor/birds.png" alt="" />
-  <img class="hero-deco d-dots" src="decor/dots-grid.png" alt="" />
-  <img class="hero-deco d-leaf-plant" src="decor/leaf-plant.png" alt="" />
   <div class="hero-meadow"></div>
   <div class="wrap">
     <div class="hero-content">
-      <span class="script hero-script">welcome 〜</span>
-      <span class="bt-eyebrow hero-eyebrow">Your Consultation Hub</span>
-      <span class="badge-pill" style="letter-spacing: 1.8px">ご相談窓口｜運動・訪問・介護・終活</span>
       <h1 style="max-width: 727px">人生の後半を、<br /><span class="u">もっと安心</span>できる時間に。</h1>
-      <p class="hero-lead" style="max-width: 480px; font-weight: 500; line-height: 2; letter-spacing: 0.5px">運動習慣づくりから、訪問支援、介護、終活準備まで、<br />かかりつけの窓口が変わらない支援体制です。あなたとご家族の暮らしに寄り添います。</p>
+      <p class="hero-lead" style="max-width: 480px; font-weight: 400; line-height: 2; letter-spacing: 0">運動習慣づくりから、訪問支援、介護、終活準備まで、<br />かかりつけの窓口が変わらない支援体制です。</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="tel:0426822839" onclick="if(window.gtag){gtag('event','phone_click',{method:'phone',page:'hero'});}">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 H 20 L 23 17 L 19 20 C 21 25 23 27 28 29 L 31 25 L 38 28 V 34 C 38 36 36 38 34 38 C 22 38 10 26 10 14 C 10 12 12 10 14 10 Z"/></svg>
           042-682-2839
         </a>
         <a class="btn btn--secondary" href="contact/">フォームで相談</a>
-        <a class="btn btn--ghost" href="#model">支援の流れを見る</a>
       </div>
     </div>
   </div>
@@ -981,7 +973,6 @@
 <section class="band-paper sec-pad" id="model">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="script">Our Support Model</span>
       <h2>人生の変化に合わせて、<br />支援が途切れない構造</h2>
       <p>運動から介護までを個別のサービスとしてではなく、「一つの連続した支援」として提供します。状況が変わっても、ご相談の窓口はべるつりーのままです。</p>
     </div>
@@ -989,35 +980,30 @@
       <a class="svc-compact c-fit" href="services/bellfit/">
         <div class="svc-compact-ic" style="background:transparent; padding:0"><img src="assets/logo-bellfit.png" alt="べるフィット" style="width:48px;height:48px;object-fit:contain" /></div>
         <h3>べるフィット</h3>
-        <div class="svc-compact-en">Fitness</div>
         <p>元気なうちから、運動習慣をつくる。</p>
         <span class="svc-compact-link">詳しく見る →</span>
       </a>
       <a class="svc-compact c-leaf" href="services/bellfit/#hoken-gym">
         <div class="svc-compact-ic" style="background:transparent; padding:0"><img src="assets/logo-bellfit.png" alt="保険が使えるジム" style="width:48px;height:48px;object-fit:contain" /></div>
         <h3>保険が使えるジム</h3>
-        <div class="svc-compact-en">Medical Gym</div>
         <p>介護保険で通える、運動とリハビリの場。</p>
         <span class="svc-compact-link">詳しく見る →</span>
       </a>
       <a class="svc-compact c-shinkyu" href="services/home-visit/">
         <div class="svc-compact-ic" style="background:transparent; padding:0"><img src="assets/logo-shinkyu.webp" alt="訪問鍼灸マッサージ" style="width:48px;height:48px;object-fit:contain" /></div>
         <h3>訪問鍼灸マッサージ</h3>
-        <div class="svc-compact-en">Home Visit</div>
         <p>通えなくなっても、ご自宅で施術を。</p>
         <span class="svc-compact-link">詳しく見る →</span>
       </a>
       <a class="svc-compact c-kaigo" href="services/home-care/">
         <div class="svc-compact-ic" style="background:transparent; padding:0"><img src="assets/logo-kaigo.webp" alt="べるつりー 居宅介護支援事業所" style="width:48px;height:48px;object-fit:contain" /></div>
         <h3>居宅介護支援</h3>
-        <div class="svc-compact-en">Home Care Support</div>
         <p>制度活用と生活設計をケアマネが調整。</p>
         <span class="svc-compact-link">詳しく見る →</span>
       </a>
       <a class="svc-compact c-legal" href="https://bellregal.com/" target="_blank" rel="noopener">
         <div class="svc-compact-ic" style="background:transparent; padding:0"><img src="assets/logo-legal.png" alt="べるリーガル" style="width:48px;height:48px;object-fit:contain" /></div>
         <h3>行政書士・終活</h3>
-        <div class="svc-compact-en">BellRegal</div>
         <p>相続・後見の準備までを伴走する。<br /><small style="color:var(--bt-ink-4)">（べるリーガル）</small></p>
         <span class="svc-compact-link">詳しく見る →</span>
       </a>
@@ -1029,38 +1015,37 @@
 <section class="band-base sec-pad" id="concerns">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="script">Search by Concerns</span>
       <h2><span class="u-mark">お悩み</span>から探す</h2>
       <p>気になる症状やお困りごとから、わたしたちにできる支援をご覧いただけます。</p>
     </div>
     <div class="concern-grid reveal">
       <a class="concern-card" href="solutions/stroke/">
-        <div class="concern-illust"><img src="decor/concern-01.png" alt="" /><span class="concern-mark e">!</span></div>
+        <div class="concern-illust"><img src="decor/concern-01.png" alt="" /></div>
         <h3>脳卒中・後遺症</h3>
         <p>麻痺や回復へ向けた、継続的なリハビリを希望される方へ。</p>
       </a>
       <a class="concern-card" href="solutions/parkinson/">
-        <div class="concern-illust"><img src="decor/concern-02.png" alt="" /><span class="concern-mark q">?</span></div>
+        <div class="concern-illust"><img src="decor/concern-02.png" alt="" /></div>
         <h3>パーキンソン病</h3>
         <p>こわばりや歩行のしづらさを、和らげ・改善したい方へ。</p>
       </a>
       <a class="concern-card" href="solutions/knee-pain/">
-        <div class="concern-illust"><img src="decor/concern-03.png" alt="" /><span class="concern-mark e">!</span></div>
+        <div class="concern-illust"><img src="decor/concern-03.png" alt="" /></div>
         <h3>膝・腰の痛み</h3>
         <p>階段や立ち上がりが辛い、長引く痛みがある方へ。</p>
       </a>
       <a class="concern-card" href="solutions/fall-risk/">
-        <div class="concern-illust"><img src="decor/concern-04.png" alt="" /><span class="concern-mark q">?</span></div>
+        <div class="concern-illust"><img src="decor/concern-04.png" alt="" /></div>
         <h3>歩行・ふらつき</h3>
         <p>室内外での転倒の不安、つまずきが増えた方へ。</p>
       </a>
       <a class="concern-card" href="solutions/frailty/">
-        <div class="concern-illust"><img src="decor/concern-05.png" alt="" /><span class="concern-mark e">!</span></div>
+        <div class="concern-illust"><img src="decor/concern-05.png" alt="" /></div>
         <h3>体力・活気の低下</h3>
         <p>最近疲れやすい、外出が億劫になった方へ。</p>
       </a>
       <a class="concern-card" href="solutions/home-care-start/">
-        <div class="concern-illust"><img src="decor/concern-06.png" alt="" /><span class="concern-mark q">?</span></div>
+        <div class="concern-illust"><img src="decor/concern-06.png" alt="" /></div>
         <h3>介護・生活相談</h3>
         <p>介護保険の使い方、ご家族の負担を減らしたい方へ。</p>
       </a>
@@ -1075,7 +1060,6 @@
 <section class="band-paper sec-pad" id="cases">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="script">Case Studies</span>
       <h2><span class="u-mark">支援の現場</span>から</h2>
       <p>途切れない支援体制が、実際の暮らしをどう守るのかをご紹介します。</p>
     </div>
@@ -1113,7 +1097,6 @@
 <section class="band-base sec-pad" id="news" style="border-top:1px solid var(--bt-line-soft)">
   <div class="wrap">
     <div class="news-sec-head">
-      <span class="news-eyebrow">News &amp; Column</span>
       <h2>お知らせ・健康コラム</h2>
       <p>毎月お配りしている「べるつりー通信」の健康コラムと、グループからのお知らせをお届けしています。</p>
     </div>
@@ -1166,7 +1149,6 @@
   <div class="wrap">
     <div class="about-bridge-card reveal">
       <div class="abc-text">
-        <span class="bt-eyebrow" style="display:block; margin-bottom:10px">About Us</span>
         <h2 id="ab-title">わたしたちのこと</h2>
         <p>国家資格者によるチーム、地域連携の実績、代表の言葉、現場の声まで、「べるつりーが選ばれている理由」をまとめてご覧いただけます。</p>
         <ul class="abc-list">
@@ -1197,7 +1179,6 @@
 <section class="band-paper sec-pad" id="partners" aria-labelledby="pt-title" style="border-top:1px solid var(--bt-line-soft)">
   <div class="wrap">
     <div class="news-sec-head">
-      <span class="news-eyebrow">Partners</span>
       <h2 id="pt-title">一緒に動いている学校・企業・グループ会社と団体</h2>
       <p>べるフィットの機器とシステム、同じグループの会社および地域団体です。ロゴを押すと、それぞれのサイトが開きます。</p>
     </div>
@@ -1218,7 +1199,6 @@
 <section class="band-paper sec-pad" id="coverage" aria-labelledby="cov-title">
   <div class="wrap">
     <div class="block-head reveal">
-      <span class="block-num">02</span>
       <h3 id="cov-title">対応エリアは、暮らしの圏内で</h3>
       <p class="block-sub">町田を起点に、車で30分圏内を主な活動範囲としています。</p>
     </div>
@@ -1235,7 +1215,6 @@
 <section class="band-paper sec-pad" id="faq">
   <div class="wrap">
     <div class="sec-head reveal" style="max-width:600px">
-      <span class="script">FAQ</span>
       <h2>よくあるご質問</h2>
       <p>ご相談前によくいただく疑問やご不安にお答えします。</p>
     </div>
@@ -1259,7 +1238,6 @@
   <img class="fc-deco fc-bird" src="decor/birds.png" alt="" />
   <div class="wrap">
     <div class="inner reveal">
-      <div class="eyebrow">地域に根ざした支援について</div>
       <h2>まずは、お気軽にご相談ください</h2>
       <p>医療・運動・生活支援・終活準備まで、あなたのご相談を丁寧にお聞きし、暮らしに合った最適な支援をご案内します。何から相談すればよいか分からない、そんな段階でも問題ありません。</p>
       <div class="hero-actions">
@@ -1276,7 +1254,7 @@
     <div class="f-brand">
       <img src="assets/belltree-mark.svg" alt="" loading="lazy" />
       <div class="name">べるつりーグループ</div>
-      <p>一本の木のように。幹はグループ全体、葉はそれぞれの事業と、関わる人。八王子・町田・日野の「からだ」と「くらし」と「これから」に寄り添います。</p>
+      <p>一本の木のように。幹はグループ全体、葉はそれぞれの事業と、関わる人。元気なうちから、最期まで。同じチームが関わります。</p>
       <div class="f-leaf-bar">
         <span style="background:var(--bt-svc-fit)"></span>
         <span style="background:var(--bt-svc-shinkyu)"></span>
@@ -1287,7 +1265,7 @@
       </div>
     </div>
     <div class="footer-col">
-      <h5>Services</h5>
+      <h5>サービス</h5>
       <ul>
         <li><a href="services/home-visit/">訪問鍼灸マッサージ</a></li>
         <li><a href="services/bellfit/">べるフィット</a></li>
@@ -1297,7 +1275,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h5>About</h5>
+      <h5>べるつりーについて</h5>
       <ul>
         <li><a href="about/">わたしたちのこと</a></li>
         <li><a href="team/">スタッフ紹介</a></li>
@@ -1310,7 +1288,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h5>Contact</h5>
+      <h5>ご連絡先</h5>
       <ul>
         <li><a href="tel:0426822839" onclick="if(window.gtag){gtag('event','phone_click',{method:'phone',page:'footer'});}">042-682-2839</a></li>
         <li class="line-cta line-cta--footer"><a href="https://lin.ee/tag9YEf" target="_blank" rel="noopener noreferrer" onclick="if(window.gtag){gtag('event','line_click',{method:'line',page:'footer'});}">LINEで相談する</a></li>
@@ -1444,7 +1422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <span class="fab-call-txt">電話で相談<small>042-682-2839</small></span>
 </a>
 <style>
-.fab-call{position:fixed;right:18px;bottom:18px;z-index:900;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 22px 0 19px;border-radius:40px;background:var(--bt-accent,#C27A65);color:#fff;box-shadow:0 12px 30px rgba(80,55,30,.30);text-decoration:none;font-family:var(--bt-font-sans,"Noto Sans JP",sans-serif);}
+.fab-call{position:fixed;right:18px;bottom:18px;z-index:900;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 22px 0 19px;border-radius:40px;background:var(--bt-accent,#C27A65);color:#fff;box-shadow:0 4px 12px rgba(28,29,26,.16);text-decoration:none;font-family:var(--bt-font-sans,"Noto Sans JP",sans-serif);}
 .fab-call svg{width:25px;height:25px;flex:none;}
 .fab-call .fab-call-txt{display:flex;flex-direction:column;line-height:1.15;font-weight:700;font-size:15px;}
 .fab-call .fab-call-txt small{font-weight:600;font-size:11.5px;opacity:.9;letter-spacing:.2px;margin-top:1px;}

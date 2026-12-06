@@ -147,7 +147,16 @@
     background-size: auto 190px;
     pointer-events: none;
   }
-  .hero .wrap { position: relative; z-index: 3; }
+  .hero .wrap { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: 64px; align-items: start; }
+  .hero-photo { margin: 32px 0 0; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(28,29,26,.08), 0 12px 32px rgba(28,29,26,.10); }
+  .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1180px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 48px; } }
+  @media (max-width: 1000px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero .hero-content { padding-bottom: 32px; }
+    .hero-photo { margin: 0 0 168px; max-width: 560px; aspect-ratio: 4 / 3; }
+    .hero-photo img { object-position: 50% 35%; }
+  }
   .hero-content { max-width: 600px; padding: 88px 0 220px; }
   .hero-script { font-size: 38px; margin-bottom: 6px; display: inline-block; }
   .hero-eyebrow { display: block; margin-bottom: 22px; }
@@ -927,12 +936,10 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
-  <img class="hero-deco d-blob-peach" src="decor/blob-peach.png" alt="" />
-  <img class="hero-deco d-sun" src="decor/sun.png" alt="" />
   <div class="hero-meadow"></div>
   <div class="wrap">
     <div class="hero-content">
-      <h1 style="max-width: 727px">人生の後半を、<br /><span class="u">もっと安心</span>できる時間に。</h1>
+      <h1 style="max-width: 727px">人生の後半を、<br /><span class="u">もっと安心</span>できる<br />時間に。</h1>
       <p class="hero-lead" style="max-width: 480px; font-weight: 400; line-height: 2; letter-spacing: 0">運動習慣づくりから、訪問支援、介護、終活準備まで、<br />かかりつけの窓口が変わらない支援体制です。</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="tel:0426822839" onclick="if(window.gtag){gtag('event','phone_click',{method:'phone',page:'hero'});}">
@@ -942,6 +949,9 @@
         <a class="btn btn--secondary" href="contact/">フォームで相談</a>
       </div>
     </div>
+    <figure class="hero-photo">
+      <img src="assets/img/photos/hero-member-smile-880.webp" srcset="assets/img/photos/hero-member-smile-480.webp 480w, assets/img/photos/hero-member-smile-880.webp 880w" sizes="(max-width: 1000px) 92vw, 440px" width="880" height="1100" alt="べるフィットで、スタッフと会員様が笑いながら脚のマシンの位置を合わせている様子" fetchpriority="high" />
+    </figure>
   </div>
 </section>
 

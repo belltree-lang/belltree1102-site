@@ -390,7 +390,7 @@ body.drawer-open .nav-drawer { transform: translateX(0); visibility: visible; }
 
         <div class="form-group">
           <label for="inquiry_type">ご相談の種類<span class="req">必須</span></label>
-          <select id="inquiry_type" name="ご相談の種類" class="form-control" required>
+          <select id="inquiry_type" name="お問い合わせ種別" class="form-control" required>
             <option value="" disabled selected>選択してください</option>
             <option value="訪問鍼灸マッサージ（無料体験）">訪問鍼灸マッサージ（無料体験のお申し込み）</option>
             <option value="居宅介護支援">居宅介護支援（介護の始め方・ケアプラン）</option>
@@ -404,7 +404,7 @@ body.drawer-open .nav-drawer { transform: translateX(0); visibility: visible; }
         <div class="two-col">
           <div class="form-group">
             <label for="name">お名前<span class="req">必須</span></label>
-            <input type="text" id="name" name="お名前" class="form-control" placeholder="例：山田 花子" required>
+            <input type="text" id="name" name="氏名" class="form-control" placeholder="例：山田 花子" required>
           </div>
           <div class="form-group">
             <label for="phone">電話番号<span class="req">必須</span></label>
@@ -419,18 +419,27 @@ body.drawer-open .nav-drawer { transform: translateX(0); visibility: visible; }
 
         <div class="form-group">
           <label for="message">ご相談内容<span class="req">必須</span></label>
-          <textarea id="message" name="ご相談内容" class="form-control" placeholder="どなたのこと（ご本人／ご家族）か、いまお困りのことなどを、分かる範囲でお書きください。" required></textarea>
+          <textarea id="message" name="お問い合わせ内容" class="form-control" placeholder="どなたのこと（ご本人／ご家族）か、いまお困りのことなどを、分かる範囲でお書きください。" required></textarea>
         </div>
 
         <div class="form-group">
-          <label>このサイトを何で知りましたか<span class="opt">任意</span></label>
-          <div class="radio-set">
-            <label><input type="radio" name="きっかけ" value="チラシ"> チラシ</label>
-            <label><input type="radio" name="きっかけ" value="ケアマネ・病院からの紹介"> ケアマネ・病院からの紹介</label>
-            <label><input type="radio" name="きっかけ" value="ネット検索"> ネット検索</label>
-            <label><input type="radio" name="きっかけ" value="ご家族・知人"> ご家族・知人</label>
-            <label><input type="radio" name="きっかけ" value="その他"> その他</label>
-          </div>
+          <label for="kikkake">当社を何で知りましたか？ <span class="opt">任意</span></label>
+          <select class="form-control" id="kikkake" name="kikkake">
+            <option value="">選択してください（任意）</option>
+            <option value="Google検索">Google検索</option>
+            <option value="Googleマップ">Googleマップ</option>
+            <option value="Instagram">Instagram</option>
+            <option value="LINE">LINE</option>
+            <option value="X">X</option>
+            <option value="その他のWebサイト">その他のWebサイト</option>
+            <option value="チラシ">チラシ</option>
+            <option value="べるつりー通信">べるつりー通信</option>
+            <option value="ケアマネジャー・病院からの紹介">ケアマネジャー・病院からの紹介</option>
+            <option value="家族・知人からの紹介">家族・知人からの紹介</option>
+            <option value="べるつりー・べるフィット・べるリーガルからの紹介">べるつりー・べるフィット・べるリーガルからの紹介</option>
+            <option value="その他">その他</option>
+          </select>
+          <input type="hidden" name="btPage" value="group">
         </div>
 
         <p class="note">
@@ -523,7 +532,7 @@ body.drawer-open .nav-drawer { transform: translateX(0); visibility: visible; }
   </div>
 </footer>
 
-<script src="../assets/js/form-handler.js"></script>
+<script src="../assets/js/form-handler.js?v=origin1"></script>
 <script>
   // 計測: 電話タップだけをここで数える。
   // フォーム送信は form-handler.js が「送信が通ったとき」に記録する。

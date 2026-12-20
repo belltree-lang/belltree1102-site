@@ -14,9 +14,10 @@ const BELLTREE_FORM_CONFIG = {
 
 // 送信のたびに「時刻:フォーム種別:合鍵」の SHA-256 を作って添える。
 // GAS 側が同じ計算をして照合し、合わない送信は台帳から外す。
-async function belltreeSignSubmission(formType) {
+async function belltreeSignSubmission(formType, page, origin) {
   const ts = String(Date.now());
-  const msg = ts + ':' + (formType || '') + ':' + BELLTREE_FORM_CONFIG.formKey;
+  const parts = page ? [ts, formType, page, origin, BELLTREE_FORM_CONFIG.formKey] : [ts, formType || '', BELLTREE_FORM_CONFIG.formKey];
+  const msg = parts.join(':');
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
   const sig = Array.from(new Uint8Array(digest))
     .map(b => b.toString(16).padStart(2, '0'))
@@ -108,7 +109,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         // ページを通った送信であることの印。印の無い送信は GAS 側で台帳から外す
-        const stamp = await belltreeSignSubmission(formType);
+        const page = formData.get('btPage') || '';
+        if (page) formData.set('btVersion', '1');
+        const stamp = await belltreeSignSubmission(formType, page, formData.get('kikkake') || '');
         formData.append('__ts', stamp.ts);
         formData.append('__sig', stamp.sig);
         const urlEncodedData = new URLSearchParams(formData).toString();
